@@ -115,7 +115,7 @@
     display: flex; flex-direction: column;
     justify-content: center; align-items: center;
     text-align: center;
-    padding: 140px 32px 100px;
+    padding: 140px 32px 140px;
     position: relative;
   }
   .logo-container {
@@ -189,8 +189,15 @@
   }
   .hero-cta {
     margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
     opacity: 0;
     animation: fadeInUp 1.4s ease-out 1.5s forwards;
+    position: relative;
+    z-index: 10;
   }
   .scroll-cue {
     position: absolute; bottom: 60px; left: 50%;
@@ -382,13 +389,12 @@
 
   .btn-outline {
     display: inline-block;
-    padding: 14px 36px;
+    padding: 16px 44px;
     border: 1px solid var(--card-border);
     color: var(--ink-soft);
     font-size: 0.7rem; letter-spacing: 0.3em;
     text-transform: uppercase; text-decoration: none;
     transition: all 0.4s ease;
-    margin-left: 16px;
   }
   .btn-outline:hover {
     border-color: var(--gold);
@@ -453,8 +459,8 @@
     .section-head { margin-bottom: 50px; }
     .service-card { padding: 44px 28px 32px; }
     .logo { max-width: 320px; }
-    .btn-outline { margin-left: 0; margin-top: 12px; }
-    .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .btn-outline { margin-left: 0; }
+    .hero-cta { flex-direction: column; align-items: center; }
   }
 </style>
 </head>
