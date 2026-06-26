@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sparql Photography — About</title>
+<meta name="description" content="Meet the photographer behind Sparql Photography. Visual storytelling with intention.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@200;300;400;500;600&family=Italiana&family=Nunito+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="Logo.png" as="image">
+<style>
+  /* ============= FOUNDATIONS ============= */
+  :root {
+    --bg-deep: #0a0908;
+    --bg-soft: #14110f;
+    --ink: #f4ede4;
+    --ink-soft: #c9c0b4;
+    --ink-muted: #847d72;
+    --gold: #c9a96a;
+    --gold-light: #e6cf95;
+    --gold-deep: #8a7340;
+    --rule: rgba(201, 169, 106, 0.18);
+    --card: rgba(255, 255, 255, 0.018);
+    --card-border: rgba(201, 169, 106, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-deep);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    min-height: 100vh;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at top, rgba(201,169,106,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse at bottom, rgba(201,169,106,0.03) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.5; mix-blend-mode: overlay;
+    pointer-events: none; z-index: 1;
+  }
+  .container {
+    max-width: 1180px; margin: 0 auto; padding: 0 32px;
+    position: relative; z-index: 2;
+  }
+
+  /* ============= TOP NAV ============= */
+  .top-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 9, 8, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top-nav-inner {
+    max-width: 1240px; margin: 0 auto;
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+  }
+  .top-nav-brand {
+    text-decoration: none;
+    transition: opacity 0.4s ease;
+  }
+  .top-nav-brand:hover { opacity: 0.85; }
+  .nav-logo { height: 100px; width: auto; filter: drop-shadow(0 2px 8px rgba(201,169,106,0.3)); transition: transform 0.3s ease; }
+  .nav-logo:hover { transform: scale(1.05); }
+  .top-nav-links {
+    display: flex; gap: 26px; flex-wrap: wrap; justify-content: flex-end;
+  }
+  .top-nav-links a {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.32em;
+    text-transform: uppercase; color: var(--ink-soft);
+    text-decoration: none; padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.4s ease, border-color 0.4s ease;
+  }
+  .top-nav-links a:hover { color: var(--gold); }
+  .top-nav-links a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+  @media (max-width: 720px) {
+    .top-nav-inner { padding: 12px 22px; gap: 12px; flex-wrap: wrap; }
+    .top-nav-links { gap: 14px; }
+    .top-nav-links a { font-size: 0.58rem; letter-spacing: 0.22em; }
+  }
+
+  /* ============= PAGE HEADER ============= */
+  .page-header {
+    padding: 180px 32px 80px;
+    text-align: center;
+  }
+  .page-header .eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.5em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.2s forwards;
+  }
+  .page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    letter-spacing: 0.02em;
+    opacity: 0;
+    animation: fadeInUp 1.2s ease-out 0.4s forwards;
+  }
+  .page-header h1 em { font-style: italic; color: var(--gold); }
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 24px; gap: 14px;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.6s forwards;
+  }
+  .ornament .line {
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .ornament .diamond {
+    width: 6px; height: 6px; background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(201, 169, 106, 0.6);
+  }
+
+  /* ============= ABOUT CONTENT ============= */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+    padding: 40px 0 100px;
+  }
+  .portrait-frame {
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--bg-soft), rgba(201,169,106,0.05));
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-muted);
+    font-size: 0.75rem; letter-spacing: 0.3em;
+    text-transform: uppercase;
+    position: sticky; top: 140px;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+  }
+  .about-text {
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.7s forwards;
+  }
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+  .about-text h2 em { font-style: italic; color: var(--gold); }
+  .about-text p {
+    color: var(--ink-soft);
+    font-size: 1rem;
+    margin-bottom: 24px;
+    max-width: 560px;
+  }
+  .about-text p.highlight {
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    border-left: 2px solid var(--gold);
+    padding-left: 24px;
+    margin: 36px 0;
+  }
+
+  /* ============= CREDENTIALS ============= */
+  .credentials {
+    margin-top: 50px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+  }
+  .credentials h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+  .credentials ul {
+    list-style: none;
+  }
+  .credentials li {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(201,169,106,0.08);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .credentials li::before {
+    content: "◇";
+    color: var(--gold);
+    font-size: 0.6rem;
+  }
+
+  /* ============= CTA ============= */
+  .cta-section {
+    text-align: center;
+    padding: 80px 0 100px;
+  }
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    margin-bottom: 20px;
+  }
+  .cta-section h2 em { font-style: italic; color: var(--gold); }
+  .cta-section p {
+    color: var(--ink-soft);
+    max-width: 500px;
+    margin: 0 auto 36px;
+  }
+  .btn-luxe {
+    display: inline-block;
+    padding: 16px 44px;
+    border: 1px solid var(--gold);
+    color: var(--ink);
+    font-size: 0.7rem; letter-spacing: 0.35em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.5s ease;
+    position: relative; overflow: hidden;
+  }
+  .btn-luxe::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
+    opacity: 0; transition: opacity 0.5s ease;
+    z-index: -1;
+  }
+  .btn-luxe:hover {
+    color: var(--bg-deep);
+    border-color: var(--gold-light);
+    box-shadow: 0 8px 30px rgba(201, 169, 106, 0.35);
+    transform: translateY(-2px);
+  }
+  .btn-luxe:hover::before { opacity: 1; }
+
+  /* ============= FOOTER ============= */
+  footer {
+    padding: 60px 32px 40px;
+    text-align: center;
+    border-top: 1px solid var(--rule);
+  }
+  footer .copyright {
+    color: var(--ink-muted);
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 24px;
+  }
+  footer .footer-links {
+    margin-top: 20px;
+    display: flex; gap: 28px; justify-content: center; flex-wrap: wrap;
+  }
+  footer .footer-links a {
+    color: var(--ink-muted);
+    font-size: 0.65rem; letter-spacing: 0.25em;
+    text-transform: uppercase; text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  footer .footer-links a:hover { color: var(--gold); }
+
+  /* ============= ANIMATIONS ============= */
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  @media (max-width: 720px) {
+    .about-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .portrait-frame {
+      position: static;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .container { padding: 0 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============= TOP NAV ============= -->
+  <nav class="top-nav" aria-label="Main navigation">
+    <div class="top-nav-inner">
+      <a href="home.html" class="top-nav-brand"><img src="Logo.png" alt="Sparql Photography" class="nav-logo" /></a>
+      <div class="top-nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="index.html">Pricing</a>
+        <a href="https://gallery.sparqlphotography.com" target="_blank" rel="noopener">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============= PAGE HEADER ============= -->
+  <header class="page-header">
+    <div class="eyebrow">The Photographer</div>
+    <h1>Behind the <em>lens</em></h1>
+    <div class="ornament">
+      <span class="line"></span>
+      <span class="diamond"></span>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <!-- ============= ABOUT CONTENT ============= -->
+  <section>
+    <div class="container">
+      <div class="about-layout">
+
+        <div class="portrait-frame">
+          <!-- Replace with your portrait image -->
+          Your Portrait
+        </div>
+
+        <div class="about-text">
+          <h2>Visual stories, told with <em>intention</em></h2>
+
+          <p>Welcome! I'm the person behind Sparql Photography. I specialize in graduation sessions, senior portraits, and professional headshots — but what I really do is help people feel seen.</p>
+
+          <p class="highlight">"The best photos don't just capture a moment — they capture how that moment felt."</p>
+
+          <p>Every session is collaborative. I bring the technical expertise and creative eye; you bring the story. Whether it's the pride of crossing a stage, the confidence of a fresh headshot, or just a golden-hour moment that's entirely yours — we'll make it worth keeping.</p>
+
+          <p>Based in the area, I shoot primarily on location — campuses, parks, urban backdrops, wherever the light and the story align.</p>
+
+          <div class="credentials">
+            <h3>At a glance</h3>
+            <ul>
+              <li>Specializing in graduation & portrait photography</li>
+              <li>Natural light & golden hour focused</li>
+              <li>On-location sessions — I come to you</li>
+              <li>Fast turnaround — galleries delivered within days</li>
+              <li>Print-ready files & SmugMug gallery delivery</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============= CTA ============= -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Let's create something <em>beautiful</em></h2>
+      <p>Ready to book a session? I'd love to hear what you have in mind.</p>
+      <a href="contact.html" class="btn-luxe">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- ============= FOOTER ============= -->
+  <footer>
+    <div class="ornament">
+      <span class="line"></span>
+      <span class="diamond"></span>
+      <span class="line"></span>
+    </div>
+    <div class="copyright">© 2026 Sparql Photography</div>
+    <div class="footer-links">
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html">Pricing</a>
+      <a href="https://gallery.sparqlphotography.com" target="_blank" rel="noopener">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
