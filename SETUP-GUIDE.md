@@ -1,4 +1,4 @@
-# Sparql Photography — Website Setup Guide
+# Sparql Photography - Website Setup Guide
 
 ## Architecture
 
@@ -68,9 +68,9 @@ Already configured via the `CNAME` file pointing to `pricing.sparqlphotography.c
 
 The current `contact.html` uses a basic `mailto:` action. For a better experience on a static site, consider:
 
-1. **Formspree** (free tier) — change form action to `https://formspree.io/f/YOUR_ID`
-2. **Netlify Forms** — if you ever move hosting to Netlify
-3. **Google Forms embed** — embed a styled Google Form
+1. **Formspree** (free tier) - change form action to `https://formspree.io/f/YOUR_ID`
+2. **Netlify Forms** - if you ever move hosting to Netlify
+3. **Google Forms embed** - embed a styled Google Form
 
 ## Customization Checklist
 
