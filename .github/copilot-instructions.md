@@ -7,7 +7,7 @@
 ## Design System
 
 - **Color palette:** Deep black (`#0a0908`) background, gold accents (`#c9a96a`, `#e6cf95`, `#8a7340`), warm ivory text (`#f4ede4`)
-- **Fonts:** Italiana (brand/logo), Cormorant Garamond (headings), Inter (body)
+- **Fonts:** Italiana (brand/logo), Cormorant Garamond (headings), Avenir Book (body/descriptions), Inter (nav labels/small UI text)
 - **Style:** Luxury aesthetic with glass-morphism nav, subtle grain texture, gold vignette, fade-in animations
 - **Accessibility:** Always include `prefers-reduced-motion` media query overrides
 
